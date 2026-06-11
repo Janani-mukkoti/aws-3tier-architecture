@@ -1,0 +1,24 @@
+flowchart TB
+    Internet(("Internet"))
+
+    subgraph VPC["VPC 10.0.0.0/16"]
+        IGW["Internet Gateway"]
+
+        subgraph Public["Public subnets (2 AZs)"]
+            ALB["Application Load Balancer<br/>(HTTP :80)"]
+            NAT["NAT Gateway + EIP"]
+        end
+
+        subgraph App["Private app subnets (2 AZs)"]
+            ASG["Auto Scaling Group<br/>EC2 web tier (min 2 / max 4)"]
+        end
+
+        subgraph Db["Private db subnets (2 AZs)"]
+            RDS[("RDS MySQL 8.x<br/>Multi-AZ")]
+        end
+    end
+
+    Internet --> IGW --> ALB
+    ALB -->|HTTP :80| ASG
+    ASG -->|MySQL :3306| RDS
+    ASG -->|egress| NAT --> IGW

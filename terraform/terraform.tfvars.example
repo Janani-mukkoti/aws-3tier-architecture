@@ -1,0 +1,27 @@
+# terraform.tfvars.example
+# Copy this file to terraform.tfvars and fill in real values.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is git-ignored so your secrets are never committed.
+# In production, source db_username/db_password from AWS Secrets Manager or
+# SSM Parameter Store rather than a tfvars file.
+
+# --- General ---
+aws_region   = "us-east-1"
+project_name = "threetier"
+environment  = "dev"
+
+# --- Database credentials (REQUIRED, no defaults) ---
+db_username = "admin"
+db_password = "ChangeMe-Use-A-Strong-Password!"
+
+# --- Optional overrides (defaults shown) ---
+# instance_type        = "t3.micro"
+# asg_min_size         = 2
+# asg_desired_capacity = 2
+# asg_max_size         = 4
+# cpu_target_value     = 50
+# db_instance_class    = "db.t3.micro"
+# db_engine_version    = "8.0"
+# db_allocated_storage = 20
+# db_name              = "appdb"
